@@ -36,12 +36,12 @@ public partial class GlobalSingleton : Node {
 		if (!Engine.HasSingleton("StreamlineManager")) return;
 
 		var slManager = Engine.GetSingleton("StreamlineManager");
-		bool slAvailable = (bool)slManager.Call("IsStreamlineAvailable");
+		bool slAvailable = (bool)slManager.Call("is_streamline_available");
 		if (!slAvailable) return;
 
-		bool reflexAvailable = (bool)slManager.Call("IsReflexAvailable");
+		bool reflexAvailable = (bool)slManager.Call("is_reflex_available");
 		if (reflexAvailable) {
-			slManager.Call("SetReflexMode", 1); // 1 = LowLatency
+			slManager.Call("set_reflex_mode", 1); // 1 = LowLatency
 			log.Information("NVIDIA Reflex auto-enabled (Low Latency mode)");
 		}
 	}

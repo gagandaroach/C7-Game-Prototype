@@ -26,7 +26,7 @@ public partial class StreamlineSettings : Popup {
 		// Try to get the StreamlineManager engine singleton
 		if (Engine.HasSingleton("StreamlineManager")) {
 			slManager = Engine.GetSingleton("StreamlineManager");
-			slAvailable = (bool)slManager.Call("IsStreamlineAvailable");
+			slAvailable = (bool)slManager.Call("is_streamline_available");
 		}
 
 		int panelWidth = 440;
@@ -49,7 +49,7 @@ public partial class StreamlineSettings : Popup {
 		fgAvailLabel = CreateLabel("DLSS Frame Gen:", labelX, y);
 		AddChild(fgAvailLabel);
 
-		bool fgAvail = slAvailable && (bool)slManager.Call("IsDlssFgAvailable");
+		bool fgAvail = slAvailable && (bool)slManager.Call("is_dlss_fg_available");
 		Label fgStatus = CreateLabel(fgAvail ? "Supported" : "Not Supported", controlX + 80, y, fontSize: 12);
 		AddChild(fgStatus);
 		y += 25;
@@ -59,7 +59,7 @@ public partial class StreamlineSettings : Popup {
 		fgToggle.SetPosition(new Vector2(labelX + 10, y));
 		fgToggle.Disabled = !fgAvail;
 		if (fgAvail) {
-			fgToggle.ButtonPressed = (bool)slManager.Call("GetDlssFgEnabled");
+			fgToggle.ButtonPressed = (bool)slManager.Call("get_dlss_fg_enabled");
 		}
 		fgToggle.Toggled += OnFgToggled;
 		AddChild(fgToggle);
@@ -69,7 +69,7 @@ public partial class StreamlineSettings : Popup {
 		srAvailLabel = CreateLabel("DLSS Super Resolution:", labelX, y);
 		AddChild(srAvailLabel);
 
-		bool srAvail = slAvailable && (bool)slManager.Call("IsDlssSrAvailable");
+		bool srAvail = slAvailable && (bool)slManager.Call("is_dlss_sr_available");
 		Label srStatus = CreateLabel(srAvail ? "Supported" : "Not Supported", controlX + 80, y, fontSize: 12);
 		AddChild(srStatus);
 		y += 25;
@@ -89,7 +89,7 @@ public partial class StreamlineSettings : Popup {
 		srDropdown.Size = new Vector2(200, 30);
 		srDropdown.Disabled = !srAvail;
 		if (srAvail) {
-			int currentSrMode = (int)slManager.Call("GetDlssSrMode");
+			int currentSrMode = (int)slManager.Call("get_dlss_sr_mode");
 			srDropdown.Selected = currentSrMode;
 		}
 		srDropdown.ItemSelected += OnSrModeChanged;
@@ -100,7 +100,7 @@ public partial class StreamlineSettings : Popup {
 		reflexAvailLabel = CreateLabel("NVIDIA Reflex:", labelX, y);
 		AddChild(reflexAvailLabel);
 
-		bool reflexAvail = slAvailable && (bool)slManager.Call("IsReflexAvailable");
+		bool reflexAvail = slAvailable && (bool)slManager.Call("is_reflex_available");
 		Label reflexStatus = CreateLabel(reflexAvail ? "Supported" : "Not Supported", controlX + 80, y, fontSize: 12);
 		AddChild(reflexStatus);
 		y += 25;
@@ -116,7 +116,7 @@ public partial class StreamlineSettings : Popup {
 		reflexDropdown.Size = new Vector2(200, 30);
 		reflexDropdown.Disabled = !reflexAvail;
 		if (reflexAvail) {
-			int currentReflexMode = (int)slManager.Call("GetReflexMode");
+			int currentReflexMode = (int)slManager.Call("get_reflex_mode");
 			reflexDropdown.Selected = currentReflexMode;
 		}
 		reflexDropdown.ItemSelected += OnReflexModeChanged;
@@ -140,19 +140,19 @@ public partial class StreamlineSettings : Popup {
 	private void OnFgToggled(bool enabled) {
 		if (slManager == null) return;
 		log.Information("DLSS Frame Generation: {Enabled}", enabled);
-		slManager.Call("SetDlssFgEnabled", enabled);
+		slManager.Call("set_dlss_fg_enabled", enabled);
 	}
 
 	private void OnSrModeChanged(long index) {
 		if (slManager == null) return;
 		log.Information("DLSS Super Resolution mode: {Mode}", index);
-		slManager.Call("SetDlssSrMode", (int)index);
+		slManager.Call("set_dlss_sr_mode", (int)index);
 	}
 
 	private void OnReflexModeChanged(long index) {
 		if (slManager == null) return;
 		log.Information("Reflex mode: {Mode}", index);
-		slManager.Call("SetReflexMode", (int)index);
+		slManager.Call("set_reflex_mode", (int)index);
 	}
 
 	private void Close() {
