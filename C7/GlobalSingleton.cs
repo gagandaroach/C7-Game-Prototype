@@ -1,6 +1,7 @@
 using Godot;
 using C7Engine;
 using C7GameData.Save;
+using Serilog;
 
 /****
 	Need to pass values from one scene to another, particularly when loading
@@ -8,6 +9,8 @@ using C7GameData.Save;
 	See https://docs.godotengine.org/en/stable/getting_started/step_by_step/singletons_autoload.html
 ****/
 public partial class GlobalSingleton : Node {
+	private static readonly ILogger log = LogManager.ForContext<GlobalSingleton>();
+
 	// Will have main menu file picker set this and Game.cs pass it to C7Engine.createGame
 	// which then should blank it again to prevent reloading same if going back to main menu
 	// and back to game
@@ -21,6 +24,25 @@ public partial class GlobalSingleton : Node {
 	public GlobalSingleton() {
 		if (C7Settings.UseStandaloneMode()) {
 			ToggleModernGraphics();
+		}
+	}
+
+	public override void _Ready() {
+		base._Ready();
+		EnableReflexIfAvailable();
+	}
+
+	private void EnableReflexIfAvailable() {
+		if (!Engine.HasSingleton("StreamlineManager")) return;
+
+		var slManager = Engine.GetSingleton("StreamlineManager");
+		bool slAvailable = (bool)slManager.Call("IsStreamlineAvailable");
+		if (!slAvailable) return;
+
+		bool reflexAvailable = (bool)slManager.Call("IsReflexAvailable");
+		if (reflexAvailable) {
+			slManager.Call("SetReflexMode", 1); // 1 = LowLatency
+			log.Information("NVIDIA Reflex auto-enabled (Low Latency mode)");
 		}
 	}
 

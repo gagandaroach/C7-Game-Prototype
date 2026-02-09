@@ -11,8 +11,8 @@ public partial class GameMenu : Popup {
 	public override void _Ready() {
 		base._Ready();
 
-		AddTexture(370, 300);
-		AddBackground(370, 300);
+		AddTexture(370, 330);
+		AddBackground(370, 330);
 
 		AddHeader("Main Menu", 10);
 
@@ -20,10 +20,10 @@ public partial class GameMenu : Popup {
 		AddButton("Map", 60, map);
 		AddButton("Load Game", 85, load);
 		//AddButton("New Game (Ctrl-Shift-Q)", 110, newGame);
-		//AddButton("Preferences (Ctrl-P)", 135, preferences);
-		AddButton("Retire", 110, retire);
-		AddButton("Save Game", 135, save);
-		AddButton("Quit Game (ESC)", 160, quit);
+		AddButton("Preferences (Ctrl-P)", 135, preferences);
+		AddButton("Retire", 160, retire);
+		AddButton("Save Game", 185, save);
+		AddButton("Quit Game (ESC)", 210, quit);
 
 	}
 
@@ -41,7 +41,9 @@ public partial class GameMenu : Popup {
 	}
 
 	private void preferences() {
-		throw new NotImplementedException();
+		PopupOverlay overlay = GetParent<PopupOverlay>();
+		overlay.OnHidePopup();
+		overlay.ShowPopup(new StreamlineSettings(), PopupOverlay.PopupCategory.Info);
 	}
 
 	private void newGame() {
